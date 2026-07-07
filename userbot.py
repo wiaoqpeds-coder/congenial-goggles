@@ -18,7 +18,7 @@ import asyncio
 import logging
 import os
 
-from telethon import TelegramClient, events
+from telethon import TelegramClient, events, utils
 from telethon.sessions import StringSession
 from telethon.tl.types import Channel
 
@@ -88,7 +88,7 @@ async def cmd_addgroup(event):
         await event.edit(f"❌ @{username} — это не группа обсуждений (супергруппа).")
         return
 
-    store.add_group(entity.id, username)
+    store.add_group(utils.get_peer_id(entity), username)
     await event.edit(f"✅ Группа @{username} подключена. Буду комментировать посты канала здесь.")
 
 
